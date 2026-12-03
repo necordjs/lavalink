@@ -2,11 +2,7 @@ import { Inject, Injectable, Logger, OnApplicationBootstrap } from '@nestjs/comm
 import { LavalinkManager, NodeManager } from 'lavalink-client';
 import { Client } from 'discord.js';
 
-import {
-	InjectLavalinkManager,
-	InjectNodeManager,
-	InjectPlayerStore
-} from '../decorators/index.js';
+import { LAVALINK_MANAGER, LAVALINK_NODE_MANAGER, PlayerStore } from '../constants/index.js';
 import { NecordLavalinkModuleOptions } from '../necord-lavalink-options.interface.js';
 import { LAVALINK_MODULE_OPTIONS } from '../necord-lavalink.module-definition.js';
 import { PlayerManagerService } from './player-manager.service.js';
@@ -18,12 +14,12 @@ export class ResumingHandlerService implements OnApplicationBootstrap {
 	private readonly logger = new Logger(ResumingHandlerService.name);
 
 	public constructor(
-		@InjectNodeManager() private readonly nodeManager: NodeManager,
+		@Inject(LAVALINK_NODE_MANAGER) private readonly nodeManager: NodeManager,
 		private readonly playerManager: PlayerManagerService,
-		@InjectLavalinkManager() private readonly lavalinkManager: LavalinkManager,
+		@Inject(LAVALINK_MANAGER) private readonly lavalinkManager: LavalinkManager,
 		private readonly client: Client,
 		private readonly playerSaver: PlayerSaverService,
-		@InjectPlayerStore()
+		@Inject(PlayerStore)
 		private readonly store: BaseStore,
 		@Inject(LAVALINK_MODULE_OPTIONS)
 		private readonly lavalinkOptions: NecordLavalinkModuleOptions
