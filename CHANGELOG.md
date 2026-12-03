@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.1](https://github.com/necordjs/lavalink/compare/2.0.0...2.0.1) (2026-12-03)
+
+### Bug Fixes
+
+* **providers:** support class injection in ESM and CommonJS apps ([#678](https://github.com/necordjs/lavalink/issues/678)) ([5d4d861](https://github.com/necordjs/lavalink/commit/5d4d861f7db357a063147482d1314abf8f515816))
+* **providers:** use symbol tokens as DI tokens instead of class references ([#608](https://github.com/necordjs/lavalink/issues/608)) ([fc54852](https://github.com/necordjs/lavalink/commit/fc54852ebbbfebf496d85b2f34b076ca2fee3ab2))
+
 ## [2.0.0](https://github.com/necordjs/lavalink/compare/1.3.0...2.0.0) (2026-09-02)
 
 ### Features

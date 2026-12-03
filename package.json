@@ -1,7 +1,7 @@
 {
 	"name": "@necord/lavalink",
 	"description": "A implementation of lavalink-client for Necord",
-	"version": "2.0.0",
+	"version": "2.0.1",
 	"type": "module",
 	"scripts": {
 		"build": "rimraf dist && tsc -p tsconfig.build.json",
