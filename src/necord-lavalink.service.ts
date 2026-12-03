@@ -7,15 +7,15 @@ import {
 	VoiceChannel
 } from 'discord.js';
 import { LavalinkManager, Player } from 'lavalink-client';
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 
-import { InjectLavalinkManager } from './decorators/index.js';
+import { LAVALINK_MANAGER } from './constants/index.js';
 
 @Injectable()
 export class NecordLavalinkService {
 	public constructor(
 		private readonly client: Client,
-		@InjectLavalinkManager() private readonly lavalinkManager: LavalinkManager
+		@Inject(LAVALINK_MANAGER) private readonly lavalinkManager: LavalinkManager
 	) {}
 
 	public lavalinkUtils = this.lavalinkManager.utils;

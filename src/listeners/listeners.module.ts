@@ -1,8 +1,8 @@
 import { DiscoveryModule, DiscoveryService, MetadataScanner, Reflector } from '@nestjs/core';
 import { LavalinkManager, NodeManager } from 'lavalink-client';
-import { Module, OnModuleInit } from '@nestjs/common';
+import { Inject, Module, OnModuleInit } from '@nestjs/common';
 
-import { InjectLavalinkManager, InjectNodeManager } from '../decorators/index.js';
+import { LAVALINK_MANAGER, LAVALINK_NODE_MANAGER } from '../constants/index.js';
 import { LavalinkListenerMeta } from './interfaces/index.js';
 import { LavalinkListener } from './decorators/index.js';
 import { LavalinkHostType } from './enums/index.js';
@@ -19,8 +19,8 @@ export class LavalinkListenersModule implements OnModuleInit {
 		private readonly discoveryService: DiscoveryService,
 		private readonly metadataScanner: MetadataScanner,
 		private readonly reflector: Reflector,
-		@InjectLavalinkManager() private readonly lavalinkManager: LavalinkManager,
-		@InjectNodeManager() private readonly nodeManager: NodeManager
+		@Inject(LAVALINK_MANAGER) private readonly lavalinkManager: LavalinkManager,
+		@Inject(LAVALINK_NODE_MANAGER) private readonly nodeManager: NodeManager
 	) {}
 
 	public onModuleInit(): void {

@@ -1,12 +1,12 @@
 import { DestroyReasonsType, LavalinkManager, Player, PlayerOptions } from 'lavalink-client';
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 
-import { InjectLavalinkManager } from '../decorators/index.js';
+import { LAVALINK_MANAGER } from '../constants/index.js';
 
 @Injectable()
 export class PlayerManagerService {
 	public constructor(
-		@InjectLavalinkManager() private readonly lavalinkManager: LavalinkManager
+		@Inject(LAVALINK_MANAGER) private readonly lavalinkManager: LavalinkManager
 	) {}
 
 	public get(guildId: string) {
